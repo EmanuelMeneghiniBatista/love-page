@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emanuel ❤️ Alessandra</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe6eb, #fff);
+    overflow-x: hidden;
+    text-align: center;
+    color: #d6336c;
+}
+
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff4d88;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    padding: 30px 20px;
+}
+
+h1 {
+    font-size: 34px;
+}
+
+.subtitle {
+    color: #666;
+}
+
+.timer {
+    margin: 20px auto;
+    font-size: 22px;
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    width: fit-content;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.timeline {
+    max-width: 400px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.card {
+    background: white;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.footer {
+    margin-top: 40px;
+    font-style: italic;
+}
+
+.music-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d88;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#player {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+<h1>Emanuel ❤️ Alessandra</h1>
+<p class="subtitle">Nossa história 💕</p>
+
+<div class="timer" id="timer"></div>
+
+<div class="timeline">
+    <div class="card">💞 <b>Início:</b> 16/03/2026</div>
+    <div class="card">💋 <b>Primeiro beijo:</b> 24/03/2026</div>
+    <div class="card">🍫 <b>Primeira caixa de bombom:</b> 27/04/2026</div>
+    <div class="card">🔥 <b>BVL:</b> 06/04/2026</div>
+</div>
+
+<button class="music-btn" onclick="startMusic()">🎶 Tocar música</button>
+
+<div class="footer">
+Alessandra,<br><br>
+Eu estava pensando em você e em tudo que a gente viveu até agora. Foi algo que chegou de forma inesperada, mas que fez muito sentido pra mim desde o começo.<br><br>
+Eu gosto de você pelo que você é, pelo seu jeito, pelas conversas, pelos momentos simples que acabam sendo os mais marcantes. Quando lembro da gente, eu sinto algo leve e verdadeiro, como se tudo ficasse mais tranquilo.<br><br>
+Você se tornou alguém muito importante pra mim. Não é qualquer pessoa que consegue mexer comigo assim, e eu valorizo muito isso.<br><br>
+Eu não sei explicar perfeitamente o que sinto, mas sei que é sincero. Só queria que você soubesse disso. ❤️
+</div>
+
+</div>
+
+<iframe id="player"
+src="https://www.youtube.com/embed/c5QfXjsoNe4?enablejsapi=1&loop=1&playlist=c5QfXjsoNe4"
+allow="autoplay"></iframe>
+
+<script>
+const startDate = new Date("2026-03-16T00:00:00");
+
+function updateTimer() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("timer").innerHTML =
+    `Estamos juntos há:<br><b>${d} dias, ${h}h ${m}m ${s}s</b>`;
+}
+
+setInterval(updateTimer, 1000);
+updateTimer();
+
+function startMusic() {
+    const iframe = document.getElementById("player");
+    iframe.style.display = "block";
+    iframe.src += "&autoplay=1";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
